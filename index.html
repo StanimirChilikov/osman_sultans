@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Османските султани – интерактивна линия на времето</title>
+  <style>
+    :root {
+      --bg-main: #07050a;
+      --bg-card: #141321;
+      --bg-card-alt: #191828;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.4);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger: #f97373;
+      --dark-end: #1a1a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #271422 0, #050308 45%, #02010a 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      position: relative;
+    }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(212,175,55,0.16), transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      margin-top: 0.6rem;
+      font-size: clamp(0.85rem, 2vw, 0.98rem);
+      color: var(--text-muted);
+    }
+
+    .hero-tagline {
+      margin-top: 1.2rem;
+      font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(13, 10, 20, 0.6);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-badge span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-soft);
+    }
+
+    .learn-more-header-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, var(--accent), #f9c74f);
+      color: #111827;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .learn-more-header-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.5rem auto 2rem;
+      max-width: 100%;
+      padding: 0 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(156, 163, 175, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(90deg, #d4af37, #facc6b);
+      color: #111827;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-soft);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: clamp(0.65rem, 1.2vw, 0.78rem);
+      color: var(--text-muted);
+      padding: 0 0.5rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-color {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .legend-color.early {
+      background: #22c55e;
+    }
+
+    .legend-color.classic {
+      background: #0ea5e9;
+    }
+
+    .legend-color.crisis {
+      background: #f97316;
+    }
+
+    .legend-color.reform {
+      background: #eab308;
+    }
+
+    .legend-color.end {
+      background: #1a1a1a;
+      border: 1px solid #4b5563;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        rgba(148, 163, 184, 0.2),
+        rgba(212, 175, 55, 0.6),
+        rgba(148, 163, 184, 0.1)
+      );
+    }
+
+    .sultan-card {
+      position: relative;
+      margin-bottom: 1.1rem;
+      padding-left: 1.3rem;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+
+    .sultan-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 4px;
+      top: 1.2rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-main);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 1);
+      background: var(--accent);
+    }
+
+    .era-end .timeline-dot {
+      background: var(--dark-end);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 1), 0 0 8px rgba(26, 26, 26, 0.8);
+    }
+
+    .sultan-inner {
+      background: linear-gradient(
+        135deg,
+        rgba(20, 19, 33, 0.96),
+        rgba(30, 64, 175, 0.18)
+      );
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      align-items: start;
+    }
+
+    @media (min-width: 640px) {
+      .sultan-inner {
+        grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.3fr);
+        gap: 0.7rem 1rem;
+      }
+    }
+
+    .era-end .sultan-inner {
+      border-color: rgba(26, 26, 26, 0.8);
+      background: linear-gradient(
+        135deg,
+        rgba(15, 15, 20, 0.98),
+        rgba(10, 10, 25, 0.8)
+      );
+    }
+
+    .sultan-header {
+      grid-column: 1 / -1;
+    }
+
+    .sultan-name {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      letter-spacing: 0.03em;
+    }
+
+    .sultan-years {
+      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+      color: var(--accent);
+      margin-left: 0.4rem;
+    }
+
+    .era-end .sultan-years {
+      color: #999;
+    }
+
+    .sultan-nickname {
+      font-size: clamp(0.75rem, 1.4vw, 0.82rem);
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .sultan-era-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      font-size: clamp(0.65rem, 1.2vw, 0.7rem);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .era-end .sultan-era-pill {
+      border-color: rgba(26, 26, 26, 0.9);
+      background: rgba(10, 10, 15, 0.95);
+    }
+
+    .era-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .era-early .era-dot {
+      background: #22c55e;
+    }
+
+    .era-classic .era-dot {
+      background: #0ea5e9;
+    }
+
+    .era-crisis .era-dot {
+      background: #f97316;
+    }
+
+    .era-reform .era-dot {
+      background: #eab308;
+    }
+
+    .era-end .era-dot {
+      background: #1a1a1a;
+      border: 1px solid #666;
+    }
+
+    .sultan-summary {
+      font-size: clamp(0.8rem, 1.5vw, 0.86rem);
+      color: #e5e7eb;
+    }
+
+    .sultan-tags {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .tag-chip {
+      font-size: clamp(0.65rem, 1.2vw, 0.7rem);
+      padding: 0.08rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.85);
+      white-space: nowrap;
+    }
+
+    .sultan-photo-container {
+      position: relative;
+      width: 100%;
+      max-width: 180px;
+      aspect-ratio: 3 / 4;
+      border-radius: 0.7rem;
+      overflow: hidden;
+      border: 1px dashed rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sultan-photo-container:hover {
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    .sultan-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sultan-photo span {
+      opacity: 0.8;
+      font-size: clamp(0.7rem, 2vw, 0.75rem);
+      text-align: center;
+      padding: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    .sultan-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      transition: filter 0.3s ease, opacity 0.3s ease;
+      opacity: 1;
+    }
+    .sultan-photo img + span {
+    display: none;
+}
+
+    .sultan-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background 0.3s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .sultan-photo::after {
+      content: "📖 Научи повече";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .sultan-photo-container:hover .sultan-photo::before {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .sultan-photo-container:hover .sultan-photo img {
+      filter: brightness(0.4) contrast(1.1);
+      opacity: 0.7;
+    }
+
+    .sultan-photo-container:hover .sultan-photo::after {
+      opacity: 1;
+    }
+
+    .details-toggle {
+      margin-top: 0.65rem;
+      font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .details-toggle::after {
+      content: "▼";
+      font-size: 0.6rem;
+      transition: transform 0.18s;
+    }
+
+    .details-toggle.open::after {
+      transform: rotate(-180deg);
+    }
+
+    .sultan-details {
+      margin-top: 0.35rem;
+      font-size: clamp(0.75rem, 1.4vw, 0.8rem);
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .sultan-details ul {
+      list-style: disc;
+      margin-left: 1.1rem;
+    }
+
+    .sultan-details li + li {
+      margin-top: 0.2rem;
+    }
+
+    .sultan-card.dimmed {
+      opacity: 0.18;
+      filter: grayscale(0.8);
+    }
+
+    .interregnum .sultan-inner {
+      border-style: dashed;
+      border-color: rgba(248, 113, 113, 0.8);
+      background: radial-gradient(circle at top left, rgba(127, 29, 29, 0.6), #020617);
+    }
+
+    .interregnum .timeline-dot {
+      background: var(--danger);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 1rem;
+      padding: 2rem;
+      max-width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      float: right;
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.2s;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: #f9c74f;
+      transform: scale(1.2);
+    }
+
+    .modal-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      margin: 1rem 0 0.5rem;
+      color: var(--accent);
+    }
+
+    .modal-text {
+      font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+      color: #e5e7eb;
+      line-height: 1.8;
+      margin: 1rem 0;
+    }
+
+    .modal-link-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.75rem;
+      margin: 1rem 0;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 0.5rem;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-family: monospace;
+    }
+
+    .modal-link-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .copy-btn {
+      padding: 0.5rem 1rem;
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 0.5rem;
+      transition: all 0.2s;
+      font-size: 0.8rem;
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: clamp(0.65rem, 1.2vw, 0.74rem);
+      color: var(--text-muted);
+      padding: 0 1rem;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 1rem 0.5rem 3rem;
+      }
+
+      .sultan-inner {
+        padding: 0.75rem 0.8rem;
+      }
+
+      .timeline {
+        padding-left: 1rem;
+      }
+
+      .timeline::before {
+        left: 6px;
+      }
+
+      .timeline-dot {
+        left: -2px;
+        top: 0.9rem;
+        width: 12px;
+        height: 12px;
+      }
+
+      .sultan-card {
+        padding-left: 1rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .controls {
+        gap: 0.4rem;
+      }
+
+      .legend {
+        gap: 0.4rem 0.8rem;
+        font-size: 0.7rem;
+      }
+
+      .legend-item {
+        gap: 0.3rem;
+      }
+
+      .legend-color {
+        width: 7px;
+        height: 7px;
+      }
+
+      .sultan-photo-container {
+        max-width: 150px;
+      }
+
+      .modal-content {
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 0.8rem 0.4rem 2rem;
+      }
+
+      .hero-title {
+        font-size: 1.5rem;
+      }
+
+      header.hero {
+        padding: 1.5rem 0.5rem 1.2rem;
+      }
+
+      .sultan-inner {
+        padding: 0.6rem 0.7rem;
+        gap: 0.5rem;
+      }
+
+      .timeline {
+        padding-left: 0.8rem;
+      }
+
+      .timeline::before {
+        left: 4px;
+      }
+
+      .timeline-dot {
+        left: -3px;
+        width: 10px;
+        height: 10px;
+        top: 0.7rem;
+      }
+
+      .sultan-card {
+        padding-left: 0.8rem;
+      }
+
+      .filter-btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.6rem;
+      }
+
+      .sultan-photo-container {
+        max-width: 120px;
+      }
+
+      .modal-content {
+        max-width: 95%;
+        padding: 1rem;
+      }
+
+      .modal-title {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+
+  <!-- <style>
+    :root {
+      --bg-main: #07050a;
+      --bg-card: #141321;
+      --bg-card-alt: #191828;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.4);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger: #f97373;
+      --dark-end: #1a1a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #271422 0, #050308 45%, #02010a 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      position: relative;
+    }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(212,175,55,0.16), transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      margin-top: 0.6rem;
+      font-size: clamp(0.85rem, 2vw, 0.98rem);
+      color: var(--text-muted);
+    }
+
+    .hero-tagline {
+      margin-top: 1.2rem;
+      font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(13, 10, 20, 0.6);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-badge span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-soft);
+    }
+
+    .learn-more-header-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, var(--accent), #f9c74f);
+      color: #111827;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .learn-more-header-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Лента с бутони за периоди */
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.5rem auto 2rem;
+      max-width: 100%;
+      padding: 0 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(156, 163, 175, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(90deg, #d4af37, #facc6b);
+      color: #111827;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-soft);
+    }
+
+    /* Легенда */
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: clamp(0.65rem, 1.2vw, 0.78rem);
+      color: var(--text-muted);
+      padding: 0 0.5rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-color {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .legend-color.early {
+      background: #22c55e;
+    }
+
+    .legend-color.classic {
+      background: #0ea5e9;
+    }
+
+    .legend-color.crisis {
+      background: #f97316;
+    }
+
+    .legend-color.reform {
+      background: #eab308;
+    }
+
+    .legend-color.end {
+      background: #1a1a1a;
+      border: 1px solid #4b5563;
+    }
+
+    /* Таймлайн контейнер */
+
+    .timeline {
+      position: relative;
+      margin-top: 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        rgba(148, 163, 184, 0.2),
+        rgba(212, 175, 55, 0.6),
+        rgba(148, 163, 184, 0.1)
+      );
+    }
+
+    .sultan-card {
+      position: relative;
+      margin-bottom: 1.1rem;
+      padding-left: 1.3rem;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+
+    .sultan-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 4px;
+      top: 1.2rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-main);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 1);
+      background: var(--accent);
+    }
+
+    .era-end .timeline-dot {
+      background: var(--dark-end);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 1), 0 0 8px rgba(26, 26, 26, 0.8);
+    }
+
+    .sultan-inner {
+      background: linear-gradient(
+        135deg,
+        rgba(20, 19, 33, 0.96),
+        rgba(30, 64, 175, 0.18)
+      );
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      align-items: start;
+    }
+
+    @media (min-width: 640px) {
+      .sultan-inner {
+        grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.3fr);
+        gap: 0.7rem 1rem;
+      }
+    }
+
+    .era-end .sultan-inner {
+      border-color: rgba(26, 26, 26, 0.8);
+      background: linear-gradient(
+        135deg,
+        rgba(15, 15, 20, 0.98),
+        rgba(10, 10, 25, 0.8)
+      );
+    }
+
+    .sultan-header {
+      grid-column: 1 / -1;
+    }
+
+    .sultan-name {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      letter-spacing: 0.03em;
+    }
+
+    .sultan-years {
+      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+      color: var(--accent);
+      margin-left: 0.4rem;
+    }
+
+    .era-end .sultan-years {
+      color: #999;
+    }
+
+    .sultan-nickname {
+      font-size: clamp(0.75rem, 1.4vw, 0.82rem);
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .sultan-era-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      font-size: clamp(0.65rem, 1.2vw, 0.7rem);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .era-end .sultan-era-pill {
+      border-color: rgba(26, 26, 26, 0.9);
+      background: rgba(10, 10, 15, 0.95);
+    }
+
+    .era-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .era-early .era-dot {
+      background: #22c55e;
+    }
+
+    .era-classic .era-dot {
+      background: #0ea5e9;
+    }
+
+    .era-crisis .era-dot {
+      background: #f97316;
+    }
+
+    .era-reform .era-dot {
+      background: #eab308;
+    }
+
+    .era-end .era-dot {
+      background: #1a1a1a;
+      border: 1px solid #666;
+    }
+
+    .sultan-summary {
+      font-size: clamp(0.8rem, 1.5vw, 0.86rem);
+      color: #e5e7eb;
+    }
+
+    .sultan-tags {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .tag-chip {
+      font-size: clamp(0.65rem, 1.2vw, 0.7rem);
+      padding: 0.08rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.85);
+      white-space: nowrap;
+    }
+
+    /* ЕФЕКТ НА СНИМКАТА – ФИКСИРАН РАЗМЕР И АСПЕКТ СЪОТНОШЕНИЕ */
+
+    .sultan-photo-container {
+      position: relative;
+      width: 100%;
+      max-width: 180px;
+      aspect-ratio: 3 / 4;
+      border-radius: 0.7rem;
+      overflow: hidden;
+      border: 1px dashed rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sultan-photo-container:hover {
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    .sultan-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sultan-photo span {
+      opacity: 0.8;
+      font-size: clamp(0.7rem, 2vw, 0.75rem);
+      text-align: center;
+      padding: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    .sultan-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
+}
+
+
+    /* Затъмняващ слой */
+    .sultan-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background 0.3s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Бутон "Научи повече" */
+    .sultan-photo::after {
+      content: "📖 Научи повече";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .sultan-photo-container:hover .sultan-photo::before {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .sultan-photo-container:hover .sultan-photo img {
+      filter: brightness(0.4) contrast(1.1);
+      opacity: 0.7;
+    }
+
+    .sultan-photo-container:hover .sultan-photo::after {
+      opacity: 1;
+    }
+
+    .details-toggle {
+      margin-top: 0.65rem;
+      font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .details-toggle::after {
+      content: "▼";
+      font-size: 0.6rem;
+      transition: transform 0.18s;
+    }
+
+    .details-toggle.open::after {
+      transform: rotate(-180deg);
+    }
+
+    .sultan-details {
+      margin-top: 0.35rem;
+      font-size: clamp(0.75rem, 1.4vw, 0.8rem);
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .sultan-details ul {
+      list-style: disc;
+      margin-left: 1.1rem;
+    }
+
+    .sultan-details li + li {
+      margin-top: 0.2rem;
+    }
+
+    .sultan-card.dimmed {
+      opacity: 0.18;
+      filter: grayscale(0.8);
+    }
+
+    /* Междуцарствие – по-специална карта */
+
+    .interregnum .sultan-inner {
+      border-style: dashed;
+      border-color: rgba(248, 113, 113, 0.8);
+      background: radial-gradient(circle at top left, rgba(127, 29, 29, 0.6), #020617);
+    }
+
+    .interregnum .timeline-dot {
+      background: var(--danger);
+    }
+
+    /* Модален прозорец за линк */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 1rem;
+      padding: 2rem;
+      max-width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      float: right;
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.2s;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: #f9c74f;
+      transform: scale(1.2);
+    }
+
+    .modal-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      margin: 1rem 0 0.5rem;
+      color: var(--accent);
+    }
+
+    .modal-text {
+      font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+      color: #e5e7eb;
+      line-height: 1.8;
+      margin: 1rem 0;
+    }
+
+    .modal-link-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.75rem;
+      margin: 1rem 0;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 0.5rem;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-family: monospace;
+    }
+
+    .modal-link-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .copy-btn {
+      padding: 0.5rem 1rem;
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 0.5rem;
+      transition: all 0.2s;
+      font-size: 0.8rem;
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Footer */
+
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: clamp(0.65rem, 1.2vw, 0.74rem);
+      color: var(--text-muted);
+      padding: 0 1rem;
+    }
+
+    /* Responsive – мобилна версия */
+
+    @media (max-width: 768px) {
+      main {
+        padding: 1rem 0.5rem 3rem;
+      }
+
+      .sultan-inner {
+        padding: 0.75rem 0.8rem;
+      }
+
+      .timeline {
+        padding-left: 1rem;
+      }
+
+      .timeline::before {
+        left: 6px;
+      }
+
+      .timeline-dot {
+        left: -2px;
+        top: 0.9rem;
+        width: 12px;
+        height: 12px;
+      }
+
+      .sultan-card {
+        padding-left: 1rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .controls {
+        gap: 0.4rem;
+      }
+
+      .legend {
+        gap: 0.4rem 0.8rem;
+        font-size: 0.7rem;
+      }
+
+      .legend-item {
+        gap: 0.3rem;
+      }
+
+      .legend-color {
+        width: 7px;
+        height: 7px;
+      }
+
+      .sultan-photo-container {
+        max-width: 150px;
+      }
+
+      .modal-content {
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 0.8rem 0.4rem 2rem;
+      }
+
+      .hero-title {
+        font-size: 1.5rem;
+      }
+
+      header.hero {
+        padding: 1.5rem 0.5rem 1.2rem;
+      }
+
+      .sultan-inner {
+        padding: 0.6rem 0.7rem;
+        gap: 0.5rem;
+      }
+
+      .timeline {
+        padding-left: 0.8rem;
+      }
+
+      .timeline::before {
+        left: 4px;
+      }
+
+      .timeline-dot {
+        left: -3px;
+        width: 10px;
+        height: 10px;
+        top: 0.7rem;
+      }
+
+      .sultan-card {
+        padding-left: 0.8rem;
+      }
+
+      .filter-btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.6rem;
+      }
+
+      .sultan-photo-container {
+        max-width: 120px;
+      }
+
+      .modal-content {
+        max-width: 95%;
+        padding: 1rem;
+      }
+
+      .modal-title {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style> -->
+</head>
+
+<body>
+  <main>
+    <header class="hero">
+      <h1 class="hero-title">Османските султани</h1>
+      <p class="hero-subtitle">
+        От основаването на държавата до края на империята – подредени хронологично,
+        с кратки акценти за всеки владетел.
+      </p>
+      <p class="hero-tagline">Линия на времето</p>
+
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>Следвай златната линия на времето.</span>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Филтри по период">
+      <button class="filter-btn active" data-period="all">Всички периоди</button>
+      <button class="filter-btn" data-period="early">Начало и разширение</button>
+      <button class="filter-btn" data-period="classic">Златен век</button>
+      <button class="filter-btn" data-period="crisis">Кризи и застой</button>
+      <button class="filter-btn" data-period="reform">Реформи</button>
+      <button class="filter-btn" data-period="end">Краят на империята</button>
+    </section>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color early"></span>Начало и разширение</div>
+      <div class="legend-item"><span class="legend-color classic"></span>Класически „златен" период</div>
+      <div class="legend-item"><span class="legend-color crisis"></span>Кризи и отслабване</div>
+      <div class="legend-item"><span class="legend-color reform"></span>Реформи и модернизация</div>
+      <div class="legend-item"><span class="legend-color end"></span>Първа световна война и разпад</div>
+    </div>
+
+    <!-- ЛИНИЯ НА ВРЕМЕТО -->
+    <section class="timeline" aria-label="Линия на времето на султаните">
+
+      <!-- 1. Осман I -->
+      <article class="sultan-card era-early" data-period="early">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Осман I Гази
+              <span class="sultan-years">1299–1324</span>
+            </h2>
+            <p class="sultan-nickname">Основател на Османската държава.</p>
+            <div class="sultan-era-pill era-early">
+              <span class="era-dot"></span><span>Начало на империята</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Поставя основите на държавата в Мала Азия и започва първото
+            териториално разширение.
+            <div class="sultan-tags">
+              <span class="tag-chip">основаване</span>
+              <span class="tag-chip">Битиния</span>
+            </div>
+          </div>
+
+          
+             <div class="sultan-photo-container"
+     data-link="https://bg.wikipedia.org/wiki/%D0%9E%D1%81%D0%BC%D0%B0%D0%BD_I">
+
+    <div class="sultan-photo">
+        <img src="1.1.png" alt="Орхан I">
+    </div>
+
+</div>
+        </div>
+      </article>
+
+      <!-- 2. Орхан I -->
+      <article class="sultan-card era-early" data-period="early">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Орхан I
+              <span class="sultan-years">1324–1362</span>
+            </h2>
+            <p class="sultan-nickname">
+              Продължава разширението и прави първите крачки към Европа.
+            </p>
+            <div class="sultan-era-pill era-early">
+              <span class="era-dot"></span><span>Ранна експанзия</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Завладява Бурса и я превръща в столица; османците стъпват за пръв
+            път в Европа (Галиполи).
+            <div class="sultan-tags">
+              <span class="tag-chip">Бурса</span>
+              <span class="tag-chip">първи владения в Европа</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container"
+     data-link="https://bg.wikipedia.org/wiki/%D0%9E%D1%80%D1%85%D0%B0%D0%BD_I">
+
+    <div class="sultan-photo">
+        <img src="2.jpg" alt="Орхан I">
+    </div>
+
+</div>
+
+        </div>
+      </article>
+
+      <!-- 3. Мурад I -->
+      <article class="sultan-card era-early" data-period="early">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мурад I Худавендигяр
+              <span class="sultan-years">1362–1389</span>
+            </h2>
+            <p class="sultan-nickname">
+              Утвърждава османската власт на Балканите.
+            </p>
+            <div class="sultan-era-pill era-early">
+              <span class="era-dot"></span><span>Балканско настъпление</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Завладява големи части от Балканите и загива в битката при Косово
+            поле през 1389 г.
+            <div class="sultan-tags">
+              <span class="tag-chip">Косово поле</span>
+              <span class="tag-chip">Балкани</span>
+            </div>
+          </div>
+
+         <div class="sultan-photo-container"
+     data-link="https://bg.wikipedia.org/wiki/%D0%9C%D1%83%D1%80%D0%B0%D0%B4_I">
+
+    <div class="sultan-photo">
+        <img src="3.jpg" alt="Орхан I">
+    </div>
+
+</div>
+
+        </div>
+      </article>
+
+      <!-- 4. Баязид I -->
+      <article class="sultan-card era-early" data-period="early">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Баязид I Йълдъръм
+              <span class="sultan-years">1389–1402</span>
+            </h2>
+            <p class="sultan-nickname">
+              „Мълнията" – бързи завоевания, но и тежко поражение.
+            </p>
+            <div class="sultan-era-pill era-early">
+              <span class="era-dot"></span><span>Експанзия и срив</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Разширява бързо държавата, но претърпява разгром от Тимур при Анкара
+            (1402), което води до междуцарствие.
+            <div class="sultan-tags">
+              <span class="tag-chip">битката при Анкара</span>
+              <span class="tag-chip">криза</span>
+            </div>
+          </div>
+
+         <div class="sultan-photo-container"
+     data-link="https://bg.wikipedia.org/wiki/%D0%91%D0%B0%D1%8F%D0%B7%D0%B8%D0%B4_I">
+
+    <div class="sultan-photo">
+        <img src="4.jpg" alt="Орхан I">
+    </div>
+
+</div>
+
+        </div>
+      </article>
+
+      <!-- Междуцарствие -->
+      <article class="sultan-card interregnum era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Османско междуцарствие
+              <span class="sultan-years">1402–1413</span>
+            </h2>
+            <p class="sultan-nickname">
+              Период на гражданска война между синовете на Баязид I.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Дълбока криза</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Империята е разкъсана между претенденти; властта е нестабилна,
+            част от териториите се губят.
+            <div class="sultan-tags">
+              <span class="tag-chip">гражданска война</span>
+              <span class="tag-chip">разпад</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container"
+     data-link="">
+
+    <div class="sultan-photo">
+        <img src="" alt="">
+    </div>
+
+</div>
+
+        </div>
+      </article>
+
+      <!-- 5. Мехмед I -->
+      <article class="sultan-card era-early" data-period="early">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мехмед I Челеби
+              <span class="sultan-years">1413–1421</span>
+            </h2>
+            <p class="sultan-nickname">
+              Обединителят след междуцарствието.
+            </p>
+            <div class="sultan-era-pill era-early">
+              <span class="era-dot"></span><span>Възстановяване</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Побеждава братята си, възстановява единството на държавата и
+            стабилизира управлението.
+            <div class="sultan-tags">
+              <span class="tag-chip">обединение</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container"
+     data-link="https://bg.wikipedia.org/wiki/%D0%9C%D0%B5%D1%85%D0%BC%D0%B5%D0%B4_I">
+
+    <div class="sultan-photo">
+        <img src="5.jpg" alt="Орхан I">
+    </div>
+
+</div>
+
+        </div>
+      </article>
+
+      <!-- 6. Мурад II -->
+      <article class="sultan-card era-early" data-period="early">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мурад II
+              <span class="sultan-years">1421–1451</span>
+            </h2>
+            <p class="sultan-nickname">
+              Води тежки войни на Балканите и в Мала Азия.
+            </p>
+            <div class="sultan-era-pill era-early">
+              <span class="era-dot"></span><span>Борби с християнски държави</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Сблъсква се с кръстоносни походи и бунтове,
+            но запазва ядрото на империята и подготвя почвата за падането на
+            Константинопол.
+            <div class="sultan-tags">
+              <span class="tag-chip">Варненска битка</span>
+              <span class="tag-chip">Балкани</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/murad-ii">
+            <div class="sultan-photo">
+                   <img src="6.jpg" alt="Мурад II"> 
+              <span>Снимка на Мурад II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Мехмед II -->
+      <article class="sultan-card era-classic" data-period="classic">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мехмед II Завоевателя
+              <span class="sultan-years">1451–1481</span>
+            </h2>
+            <p class="sultan-nickname">
+              Превзема Константинопол и превръща Османската държава в световна сила.
+            </p>
+            <div class="sultan-era-pill era-classic">
+              <span class="era-dot"></span><span>Прелом</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Превзема Константинопол през 1453 г., прави Истанбул столица и
+            значително разширява империята на три континента.
+            <div class="sultan-tags">
+              <span class="tag-chip">падане на Константинопол</span>
+              <span class="tag-chip">световна сила</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mehmed-ii">
+            <div class="sultan-photo">
+                   <img src="7.jpg" alt="Мехмед II Завоевателя"> 
+              <span>Снимка на Мехмед II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Баязид II -->
+      <article class="sultan-card era-classic" data-period="classic">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Баязид II
+              <span class="sultan-years">1481–1512</span>
+            </h2>
+            <p class="sultan-nickname">
+              По-скоро мирно и стабилно управление.
+            </p>
+            <div class="sultan-era-pill era-classic">
+              <span class="era-dot"></span><span>Стабилизация</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Засилва вътрешната стабилност и приема евреи, прогонени от Испания,
+            като им осигурява убежище в империята.
+            <div class="sultan-tags">
+              <span class="tag-chip">бежанци от Реконкистата</span>
+              <span class="tag-chip">икономика</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/bayezid-ii">
+            <div class="sultan-photo">
+                   <img src="8.jpg" alt="Баязид II">
+              <span>Снимка на Баязид II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. Селим I -->
+      <article class="sultan-card era-classic" data-period="classic">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Селим I Явуз
+              <span class="sultan-years">1512–1520</span>
+            </h2>
+            <p class="sultan-nickname">
+              Превръща султана и във водач на ислямския свят.
+            </p>
+            <div class="sultan-era-pill era-classic">
+              <span class="era-dot"></span><span>Свещени земи</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Завладява Мека и Медина, присъединява Сирия и Египет и приема
+            титлата халиф.
+            <div class="sultan-tags">
+              <span class="tag-chip">Мека и Медина</span>
+              <span class="tag-chip">халифат</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/selim-i">
+            <div class="sultan-photo">
+                   <img src="9.jpg" alt="Селим I Явуз"> 
+              <span>Снимка на Селим I.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. Сюлейман I -->
+      <article class="sultan-card era-classic" data-period="classic">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Сюлейман I Великолепни
+              <span class="sultan-years">1520–1566</span>
+            </h2>
+            <p class="sultan-nickname">
+              Най-дълго управлявалият султан – златният век на империята.
+            </p>
+            <div class="sultan-era-pill era-classic">
+              <span class="era-dot"></span><span>Златен век</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Териториален, военен и културен апогей – силна армия, разцвет на
+            архитектурата, литературата и правните реформи.
+            <div class="sultan-tags">
+              <span class="tag-chip">апогей</span>
+              <span class="tag-chip">закони</span>
+              <span class="tag-chip">архитектура</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/suleiman-i">
+            <div class="sultan-photo">
+                   <img src="10.jpeg" alt="Сюлейман I Великолепни">
+              <span>Снимка на Сюлейман I.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11. Селим II -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Селим II Пияницата
+              <span class="sultan-years">1566–1574</span>
+            </h2>
+            <p class="sultan-nickname">
+              Начало на отслабването след златния век.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Първи признаци на упадък</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Империята търпи морско поражение при Лепанто; започват дългите
+            конфликти с Русия.
+            <div class="sultan-tags">
+              <span class="tag-chip">Лепанто</span>
+              <span class="tag-chip">руско-турски войни</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/selim-ii">
+            <div class="sultan-photo">
+                   <img src="11.jpg" alt="Селим II Пияницата"> 
+              <span>Снимка на Селим II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12. Мурад III -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мурад III Размирния
+              <span class="sultan-years">1574–1595</span>
+            </h2>
+            <p class="sultan-nickname">
+              Вътрешни конфликти и растяща корупция.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Кризи</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Заповядва убийството на братята си; корупцията и икономическите
+            проблеми растат, войните изтощават империята.
+            <div class="sultan-tags">
+              <span class="tag-chip">династични убийства</span>
+              <span class="tag-chip">икономическа криза</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/murad-iii">
+            <div class="sultan-photo">
+                   <img src="12.jpeg" alt="Мурад III"> 
+              <span>Снимка на Мурад III.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13. Мехмед III -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мехмед III
+              <span class="sultan-years">1595–1603</span>
+            </h2>
+            <p class="sultan-nickname">
+              Утвърждава практиката за заключване на принцовете в „kafes".
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Вътрешна нестабилност</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Екзекутира много от братята си, губи позиции в Молдова,
+            Трансилвания и Влашко; нестабилност в армията.
+            <div class="sultan-tags">
+              <span class="tag-chip">kafes</span>
+              <span class="tag-chip">загуби в Европа</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mehmed-iii">
+            <div class="sultan-photo">
+                   <img src="13.jpg" alt="Мехмед III"> 
+              <span>Снимка на Мехмед III.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+      <!-- 14. Ахмед I -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Ахмед I
+              <span class="sultan-years">1603–1617</span>
+            </h2>
+            <p class="sultan-nickname">
+              Младия султан, който изгради Синята джамия.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Архитектурен разцвет, военни загуби</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Построява Синята джамия в Истанбул, но претърпява поражения в войната с Персия.
+            Империята е разтрясена от вътрешни въстания (Джелали).
+            <div class="sultan-tags">
+              <span class="tag-chip">Синята джамия</span>
+              <span class="tag-chip">Джелали въстания</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/ahmed-i">
+            <div class="sultan-photo">
+              <img src="14.jpg" alt="Ахмед I">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15. Мустафа I -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мустафа I
+              <span class="sultan-years">1617–1618, 1622–1623</span>
+            </h2>
+            <p class="sultan-nickname">
+              Психически нестабилен владетел, управлял прекъснато.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Нестабилност</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Два пъти на трона, но с ограничена способност за управление.
+            Периодите му са отбелязани от дворцови интриги и военни неудачи.
+            <div class="sultan-tags">
+              <span class="tag-chip">прекъснато управление</span>
+              <span class="tag-chip">дворцови интриги</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mustafa-i">
+            <div class="sultan-photo">
+              <img src="15.jpg" alt="Мустафа I">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16. Осман II -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Осман II Младия
+              <span class="sultan-years">1618–1622</span>
+            </h2>
+            <p class="sultan-nickname">
+              Опитал се да реформира армията, но е екзекутиран.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Реформи и катастрофа</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Предприема смели военни реформи, но се среща с противление от янычарите.
+            Е осуден на смърт след военно поражение при Хотин.
+            <div class="sultan-tags">
+              <span class="tag-chip">Янычарско въстание</span>
+              <span class="tag-chip">военни реформи</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/osman-ii">
+            <div class="sultan-photo">
+              <img src="16.jpeg" alt="Осман II Младия">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 17. Мурад IV -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мурад IV
+              <span class="sultan-years">1623–1640</span>
+            </h2>
+            <p class="sultan-nickname">
+              Решителен реформатор, който въведе строга дисциплина.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Авторитарни реформи</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Установява силен контрол над империята и подтиска Джелали въстанията.
+            Завоява Багдад, но умира млад, завръщайки всички достижения след него.
+            <div class="sultan-tags">
+              <span class="tag-chip">Багдад</span>
+              <span class="tag-chip">строга дисциплина</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/murad-iv">
+            <div class="sultan-photo">
+              <img src="17.jpeg" alt="Мурад IV">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 18. Ибрахим I -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Ибрахим I Дели
+              <span class="sultan-years">1640–1648</span>
+            </h2>
+            <p class="sultan-nickname">
+              Оцелява като единствения принц и се възкачва на трона след дълго заточение.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Нестабилно управление</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Психически нестабилен владетел, силно зависим от двореца и
+            фаворитите; по негово време кризата в империята се задълбочава.
+            <div class="sultan-tags">
+              <span class="tag-chip">дворцови интриги</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/ibrahim-i">
+            <div class="sultan-photo">
+                   <img src="18.jpeg" alt="Ибрахим I"> 
+              <span>Снимка на Ибрахим I.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+      
+
+      <!-- 19. Мехмед IV -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мехмед IV Ловеца
+              <span class="sultan-years">1648–1687</span>
+            </h2>
+            <p class="sultan-nickname">
+              Управляват великите везири от фамилията Кьопрюлю.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Дълго, но противоречиво управление</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Реалната власт е в ръцете на везирите; след неуспешната обсада на
+            Виена (1683) става ясно, че империята е в упадък.
+            <div class="sultan-tags">
+              <span class="tag-chip">обсада на Виена</span>
+              <span class="tag-chip">Кьопрюлю</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mehmed-iv">
+            <div class="sultan-photo">
+                   <img src="19.jpg" alt="Мехмед IV Ловеца"> 
+              <span>Снимка на Мехмед IV.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 20. Сюлейман II -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Сюлейман II
+              <span class="sultan-years">1687–1691</span>
+            </h2>
+            <p class="sultan-nickname">
+              Кратко и тежко управление в сянката на военни поражения.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Поражения</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            По негово време османците губят важни битки, включително втората
+            битка при Мохач; въстания в Македония и България.
+            <div class="sultan-tags">
+              <span class="tag-chip">Мохач</span>
+              <span class="tag-chip">въстания</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/suleiman-ii">
+            <div class="sultan-photo">
+                   <img src="20.webp" alt="Сюлейман II">
+              <span>Снимка на Сюлейман II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 21. Ахмед II -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Ахмед II
+              <span class="sultan-years">1691–1695</span>
+            </h2>
+            <p class="sultan-nickname">
+              Управлява по време на тежки войни с Австрия и Венеция.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Военни загуби</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Насърчава заселването на номадски огузки племена в Анадола, но търпи
+            тежки поражения срещу хабсбургите и Венеция.
+            <div class="sultan-tags">
+              <span class="tag-chip">Австрия</span>
+              <span class="tag-chip">Венеция</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/ahmed-ii">
+            <div class="sultan-photo">
+                   <img src="21.webp" alt="Ахмед II">
+              <span>Снимка на Ахмед II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 22. Мустафа II -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мустафа II
+              <span class="sultan-years">1695–1703</span>
+            </h2>
+            <p class="sultan-nickname">
+              Султанът на Карловицкия мир.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Големи отстъпки</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Подписва Карловицкия мирен договор, с който империята губи значителни
+            територии в Централна Европа.
+            <div class="sultan-tags">
+              <span class="tag-chip">Карловиц</span>
+              <span class="tag-chip">териториални загуби</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mustafa-ii">
+            <div class="sultan-photo">
+                   <img src="22.png" alt="Мустафа II"> 
+              <span>Снимка на Мустафа II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 23. Ахмед III -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Ахмед III
+              <span class="sultan-years">1703–1730</span>
+            </h2>
+            <p class="sultan-nickname">
+              Лаленият период – силно европейско културно влияние.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Културно отваряне</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Дворецът се ориентира към разкоша и европейската мода; развиват се
+            печатът и изкуствата, но и нараства недоволството.
+            <div class="sultan-tags">
+              <span class="tag-chip">Лален период</span>
+              <span class="tag-chip">европеизация</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/ahmed-iii">
+            <div class="sultan-photo">
+                   <img src="23.jpg" alt="Ахмед III"> 
+              <span>Снимка на Ахмед III.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 24. Махмуд I -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Махмуд I Гърбавия
+              <span class="sultan-years">1730–1754</span>
+            </h2>
+            <p class="sultan-nickname">
+              Опит за временно укрепване след бунтовете.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Укрепване</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Побеждава Персия в няколко войни и подкрепя строителството и
+            изкуствата, но тенденцията към упадък остава.
+            <div class="sultan-tags">
+              <span class="tag-chip">войни с Персия</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mahmut-i">
+            <div class="sultan-photo">
+                   <img src="24.jpeg" alt="Махмуд I"> 
+              <span>Снимка на Махмуд I.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 25. Осман III -->
+      <article class="sultan-card era-crisis" data-period="crisis">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Осман III Аскетичния
+              <span class="sultan-years">1754–1757</span>
+            </h2>
+            <p class="sultan-nickname">
+              Кратко управление с малки изменения.
+            </p>
+            <div class="sultan-era-pill era-crisis">
+              <span class="era-dot"></span><span>Кратък период</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Повечето време прекарва в двореца; управлението му почти не променя
+            посоката на империята.
+            <div class="sultan-tags">
+              <span class="tag-chip">дворец</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/osman-iii">
+            <div class="sultan-photo">
+                   <img src="25.jpeg" alt="Осман III"> 
+              <span>Снимка на Осман III.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 26. Мустафа III -->
+      <article class="sultan-card era-reform" data-period="reform">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мустафа III Иновативния
+              <span class="sultan-years">1757–1774</span>
+            </h2>
+            <p class="sultan-nickname">
+              Първи по-сериозни военни и административни реформи.
+            </p>
+            <div class="sultan-era-pill era-reform">
+              <span class="era-dot"></span><span>Ранни реформи</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Опитва модернизация на армията и администрацията, но търпи тежки
+            поражения от Русия – става ясно изоставането спрямо Европа.
+            <div class="sultan-tags">
+              <span class="tag-chip">реформи</span>
+              <span class="tag-chip">руско-турска война</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mustafa-iii">
+            <div class="sultan-photo">
+                   <img src="26.jpg" alt="Мустафа III"> 
+              <span>Снимка на Мустафа III.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 27. Абдул Хамид I -->
+      <article class="sultan-card era-reform" data-period="reform">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Абдул Хамид I
+              <span class="sultan-years">1774–1789</span>
+            </h2>
+            <p class="sultan-nickname">
+              Султанът на Кючуккайнарджийския мир.
+            </p>
+            <div class="sultan-era-pill era-reform">
+              <span class="era-dot"></span><span>Руски натиск</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Подписва Кючуккайнарджийския мир, с който Русия получава силно
+            влияние в Черноморието; икономическата слабост се засилва.
+            <div class="sultan-tags">
+              <span class="tag-chip">Кючук Кайнарджа</span>
+              <span class="tag-chip">Черно море</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/abdul-hamid-i">
+            <div class="sultan-photo">
+                   <img src="27.jpg" alt="Абдул Хамид I"> 
+              <span>Снимка на Абдул Хамид I.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 28. Селим III -->
+      <article class="sultan-card era-reform" data-period="reform">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Селим III
+              <span class="sultan-years">1789–1807</span>
+            </h2>
+            <p class="sultan-nickname">
+              Опитва дълбока модернизация, но е свален от противниците на реформите.
+            </p>
+            <div class="sultan-era-pill era-reform">
+              <span class="era-dot"></span><span>Низам-и Джедид</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Създава нова европейски организирана армия и реформира
+            управлението, но е свален от еничарски бунт.
+            <div class="sultan-tags">
+              <span class="tag-chip">реформи</span>
+              <span class="tag-chip">бунт на еничарите</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/selim-iii">
+            <div class="sultan-photo">
+                   <img src="28.jpg" alt="Селим III"> 
+              <span>Снимка на Селим III.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 29. Мустафа IV -->
+      <article class="sultan-card era-reform" data-period="reform">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мустафа IV
+              <span class="sultan-years">1807–1808</span>
+            </h2>
+            <p class="sultan-nickname">
+              Реакционен владетел, противник на реформите.
+            </p>
+            <div class="sultan-era-pill era-reform">
+              <span class="era-dot"></span><span>Контрареформа</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Опитва да спре реформите и заповядва убийството на Селим III,
+            но сам е свален след кратко и хаотично управление.
+            <div class="sultan-tags">
+              <span class="tag-chip">контрареакция</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mustafa-iv">
+            <div class="sultan-photo">
+                   <img src="29.jpg" alt="Мустафа IV">
+              <span>Снимка на Мустафа IV.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 30. Махмуд II -->
+      <article class="sultan-card era-reform" data-period="reform">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Махмуд II Реформатора
+              <span class="sultan-years">1808–1839</span>
+            </h2>
+            <p class="sultan-nickname">
+              Унищожава еничарския корпус и модернизира държавата.
+            </p>
+            <div class="sultan-era-pill era-reform">
+              <span class="era-dot"></span><span>Дълбока модернизация</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Разпуска еничарите (1826) и започва мащабни военни, административни
+            и образователни реформи.
+            <div class="sultan-tags">
+              <span class="tag-chip">Еничарски корпус</span>
+              <span class="tag-chip">модернизация</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mahmut-ii">
+            <div class="sultan-photo">
+                   <img src="30.jpeg" alt="Махмуд II"> 
+              <span>Снимка на Махмуд II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 31. Абдул Меджид I -->
+      <article class="sultan-card era-reform" data-period="reform">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Абдул Меджид I
+              <span class="sultan-years">1839–1861</span>
+            </h2>
+            <p class="sultan-nickname">
+              Танзимат – реформи и равни права за всички поданици.
+            </p>
+            <div class="sultan-era-pill era-reform">
+              <span class="era-dot"></span><span>Танзимат</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Провъзгласява Танзиматските реформи, силно европеизира управлението
+            и правната система.
+            <div class="sultan-tags">
+              <span class="tag-chip">равни права</span>
+              <span class="tag-chip">европеизация</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/abdulmecid-i">
+            <div class="sultan-photo">
+                   <img src="31.jpg" alt="Абдул Меджид I"> 
+              <span>Снимка на Абдул Меджид I.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 32. Абдул Азис -->
+      <article class="sultan-card era-reform" data-period="reform">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Абдул Азис
+              <span class="sultan-years">1861–1876</span>
+            </h2>
+            <p class="sultan-nickname">
+              Пътува из Европа, но трупа огромни дългове.
+            </p>
+            <div class="sultan-era-pill era-reform">
+              <span class="era-dot"></span><span>Модернизация и дългове</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Опитва да модернизира армията и флотата, но финансово обременява
+            империята; свален е и умира при неясни обстоятелства.
+            <div class="sultan-tags">
+              <span class="tag-chip">дългове</span>
+              <span class="tag-chip">пътешествия</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/abdulaziz">
+            <div class="sultan-photo">
+                   <img src="32.jpg" alt="Абдул Азис">
+              <span>Снимка на Абдул Азис.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 33. Мурад V -->
+      <article class="sultan-card era-end" data-period="end">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мурад V
+              <span class="sultan-years">30 май – 31 август 1876</span>
+            </h2>
+            <p class="sultan-nickname">
+              Много кратко и нестабилно управление.
+            </p>
+            <div class="sultan-era-pill era-end">
+              <span class="era-dot"></span><span>Кратък опит за конституция</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Психически нестабилен; свален след няколко месеца и почти не влияе
+            на политиката на империята.
+            <div class="sultan-tags">
+              <span class="tag-chip">психическа нестабилност</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/murad-v">
+            <div class="sultan-photo">
+                   <img src="33.jpg" alt="Мурад V"> 
+              <span>Снимка на Мурад V.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 34. Абдул Хамид II -->
+      <article class="sultan-card era-end" data-period="end">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Абдул Хамид II
+              <span class="sultan-years">1876–1909</span>
+            </h2>
+            <p class="sultan-nickname">
+              Авторитарен владетел, опитва да задържи империята цяла.
+            </p>
+            <div class="sultan-era-pill era-end">
+              <span class="era-dot"></span><span>Кризисен контрол</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Суспендира конституцията, управлява авторитарно и провежда
+            панислямска политика; свален след Младотурската революция.
+            <div class="sultan-tags">
+              <span class="tag-chip">конституционни кризи</span>
+              <span class="tag-chip">Младотурска революция</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/abdul-hamid-ii">
+            <div class="sultan-photo">
+                   <img src="34.jpg" alt="Абдул Хамид II"> 
+              <span>Снимка на Абдул Хамид II.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 35. Мехмед V Решад -->
+      <article class="sultan-card era-end" data-period="end">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мехмед V Решад
+              <span class="sultan-years">1909–1918</span>
+            </h2>
+            <p class="sultan-nickname">
+              Конституционен султан по време на Балканските войни и Първата световна война.
+            </p>
+            <div class="sultan-era-pill era-end">
+              <span class="era-dot"></span><span>Път към катастрофата</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Реалната власт е в ръцете на младотурците; по негово време империята
+            губи почти всички европейски владения и влиза в Първата световна война.
+            <div class="sultan-tags">
+              <span class="tag-chip">Балански войни</span>
+              <span class="tag-chip">Първа световна война</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mehmed-v">
+            <div class="sultan-photo">
+                   <img src="35.jpg" alt="Мехмед V Решад"> 
+              <span>Снимка на Мехмед V.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 36. Мехмед VI – последният султан -->
+      <article class="sultan-card era-end" data-period="end">
+        <div class="timeline-dot"></div>
+        <div class="sultan-inner">
+          <header class="sultan-header">
+            <h2 class="sultan-name">
+              Мехмед VI Вахидеддин
+              <span class="sultan-years">1918–1922</span>
+            </h2>
+            <p class="sultan-nickname">
+              Последният султан на Османската империя.
+            </p>
+            <div class="sultan-era-pill era-end">
+              <span class="era-dot"></span><span>Край на султаната</span>
+            </div>
+          </header>
+
+          <div class="sultan-summary">
+            Подписва Севърския договор и губи почти всички територии; свален от
+            националното движение на Мустафа Кемал Ататюрк и напуска страната
+            през 1922 г.
+            <div class="sultan-tags">
+              <span class="tag-chip">Севърски договор</span>
+              <span class="tag-chip">край на империята</span>
+            </div>
+          </div>
+
+          <div class="sultan-photo-container" data-link="https://example.com/mehmed-vi">
+            <div class="sultan-photo">
+                   <img src="36.jpeg" alt="Мехмед VI Вахидеддин"> 
+              <span>Снимка на Мехмед VI – последният султан.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Успех! С.Ч.26
+    </footer>
+  </main>
+
+  <!-- Модален прозорец -->
+  <div id="linkModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" id="modalClose">&times;</span>
+      <h2 class="modal-title" id="modalTitle">Осман I</h2>
+      <p class="modal-text" id="modalText">
+        Добави линк за този султан, за да могат учениците да научат повече.
+      </p>
+      <input type="text" class="modal-link-input" id="modalLinkInput" placeholder="Постави линк (URL)" />
+      <button class="copy-btn" id="copyBtn">📋 Копирай линка</button>
+      <button class="copy-btn" id="saveBtn">💾 Запази промените</button>
+    </div>
+  </div>
+
+  <script>
+    // Анимация при появяване на картите
+    const cards = document.querySelectorAll(".sultan-card");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    cards.forEach(card => observer.observe(card));
+
+    // Филтри по период
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const period = btn.dataset.period;
+
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        cards.forEach(card => {
+          const cardPeriod = card.dataset.period;
+          card.classList.remove("dimmed");
+
+          if (period !== "all" && cardPeriod !== period) {
+            card.classList.add("dimmed");
+          }
+        });
+      });
+    });
+
+    // Модален прозорец за линкове на снимки
+    const modal = document.getElementById("linkModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalLinkInput = document.getElementById("modalLinkInput");
+    const copyBtn = document.getElementById("copyBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    let currentPhotoContainer = null;
+
+    // Отваряне на модала при клик на снимка
+    document.querySelectorAll(".sultan-photo-container").forEach(container => {
+      container.addEventListener("click", (e) => {
+        const sultanName = e.closest(".sultan-card").querySelector(".sultan-name").textContent.split("\n")[0];
+        currentPhotoContainer = container;
+        
+        modalTitle.textContent = sultanName;
+        modalLinkInput.value = container.dataset.link || "";
+        modal.classList.add("active");
+      });
+    });
+
+    // Затваряне на модала
+    modalClose.addEventListener("click", () => {
+      modal.classList.remove("active");
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("active");
+      }
+    });
+
+    // Копиране на линка
+    copyBtn.addEventListener("click", () => {
+      modalLinkInput.select();
+      document.execCommand("copy");
+      copyBtn.textContent = "✓ Копирано!";
+      setTimeout(() => {
+        copyBtn.textContent = "📋 Копирай линка";
+      }, 2000);
+    });
+
+    // Запазване на линка
+    saveBtn.addEventListener("click", () => {
+      if (currentPhotoContainer) {
+        currentPhotoContainer.dataset.link = modalLinkInput.value;
+        modal.classList.remove("active");
+      }
+    });
+
+    // Показване/скриване на детайлите
+    document.querySelectorAll(".details-toggle").forEach(toggle => {
+      toggle.addEventListener("click", () => {
+        const details = toggle.nextElementSibling;
+        const isOpen = toggle.classList.toggle("open");
+        details.style.display = isOpen ? "block" : "none";
+      });
+    });
+    document.querySelectorAll(".sultan-photo-container").forEach(card => {
+    card.addEventListener("click", () => {
+        const url = card.dataset.link;
+        if (url && url.trim() !== "") {
+            window.open(url, "_blank");
+        }
+    });
+});
+  </script>
+</body>
+</html>
